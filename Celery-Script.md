@@ -67,8 +67,53 @@ At a minimum, every node has a `kind` and `args` attribute, which will vary base
 
 The types of nodes that are available, as well as the format of arguments is available within the [corpus.d.ts](https://github.com/FarmBot/farmbot-js/blob/master/dist/corpus.d.ts) file.
 
-# Commands and Multiplexing (Work in Progress)
+# Commands and Multiplexing
 
-FarmBot has the ability to send many commands over a single MQTT channel. Messages do not following a call/response cycle seen with HTTP servers. If you send three commands to a FarmBot, they might not come back in the order that they were received.
+FarmBot has the ability to send many commands over a single MQTT channel. Messages do not follow a call/response cycle seen with HTTP servers. Unlike HTTP, MQTT connections are persistent, full duplex connections. If you send three commands to a FarmBot, they might not come back in the order that they were received.
+
+```
+     | BROWSER  Request "ABC"             DEVICE
+     |        ------------------------->         
+     |          Request "DEF"                   
+Time |        ------------------------->         
+     |          Request "GHI"                   
+     |        ------------------------->         
+     |          Response to "DEF"                   
+     |        <-------------------------         
+     v          Response to "ABC"                   
+              <-------------------------         
+                Response to "GHI"                   
+              <-------------------------
+```
+
+To make sense of which messages have been acknowledged, the `rpc_request`, `rpc_ok` and `rpc_error` nodes all contain a `label` argument. The `label` serves as a unique identifier for a message. Assigning unique IDs to each RPC message allows re-assembly of message order on arrival.
+
+In the case of an `rpc_error`, it allows us to specify not only that an error has occured, but also *which command* caused the error to occur.
+
+Here is an example of a `move_relative` command sent to a device over MQTT:
+
+```javascript
+// Message published to MQTT channel:
+// '/bot/device_123/from_clients'
+{
+    kind: "rpc_request",
+    // Any unique identifier can be used as a label.
+    // UUIDs are highly recommended.
+    args: { label: "adslkjhfalskdha" },
+    body: [
+      { kind: "move_relative", args: { x: 0, y: 0, z: 0, speed: 800 } }
+    ]
+}
+// ... after some time the bot will respond on MQTT channel `/bot/device_123/from_device`
+
+{
+    kind: "rpc_ok",
+    // The "label" here matches the "label" of the move_relative request (shown above).
+    args: { label: "adslkjhfalskdha" }
+}
+
+```
 
 # Sequences (work in progress)
+
+# Real World Examples (work in progress)
