@@ -133,7 +133,7 @@ Creating this sequence in the web app...
   "args":{
     // This flag is set by the server; Tells us if it was using an old Celery Script version.
     "is_outdated":false,
-    // The actualy version of this sequence.
+    // The actual version of this sequence.
     "version":4
   },
   "body":[
