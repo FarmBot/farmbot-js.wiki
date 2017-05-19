@@ -6,7 +6,10 @@ The Farm Bot system has [many moving parts](https://software.farmbot.io/docs). D
 
 This document is intended for advanced software development and debugging. Many software developers can avoid the low level details of Celery Script by using the [FarmBotJS library](https://github.com/FarmBot/farmbot-js). All of the low level details of Celery Script are abstracted away when using a wrapper library.
 
-Celery Script knowledge is required only if you prefer to not use the wrapper library, are developing new features for the FarmBot platform, or are trying to debug specific problems with the system. 
+Celery Script knowledge is required only if you prefer to not use the wrapper library, are developing new features for the FarmBot platform, or are trying to debug specific problems with the system.
+
+# Disclaimer
+ Celery Script nodes are added or modified often. The latest list of Celery Script nodes can be found [here](https://github.com/FarmBot/farmbot-js/blob/master/dist/corpus.d.ts). Please raise an issue if you see any out of date information in this document.
 
 # Where is it Used?
 
@@ -114,6 +117,61 @@ Here is an example of a `move_relative` command sent to a device over MQTT:
 
 ```
 
-# Sequences (work in progress)
+# Example Sequence
 
-# Real World Examples (work in progress)
+As mentioned previously, a sequence is just a collection of nested celery script nodes.
+
+Creating this sequence in the web app...
+
+![](http://i.imgur.com/u5Us3hG.jpg)
+
+...results in the creation of the following CeleryScript:
+
+```javascript
+{
+  "kind":"sequence",
+  "args":{
+    // This flag is set by the server; Tells us if it was using an old Celery Script version.
+    "is_outdated":false,
+    // The actualy version of this sequence.
+    "version":4
+  },
+  "body":[
+    // Each body item is what the user sees as a "step" in the editor.
+    {
+      "kind":"_if",
+      "args":{
+        // "left hand side"
+        "lhs":"pin1",
+        // Operator
+        "op":"is",
+        // "right hand side"
+        "rhs":1,
+        // Main branch
+        "_then":{
+          "kind":"execute",
+          "args":{
+            "sequence_id":68
+          }
+        },
+        // Else branch
+        "_else":{
+          "kind":"nothing",
+          "args":{
+
+          }
+        }
+      }
+    },
+    // Pause for 2.3 seconds.
+    {
+      "kind":"wait",
+      "args":{
+        "milliseconds":2300
+      }
+    }
+  ]
+}
+```
+
+# More Examples (work in progress)
