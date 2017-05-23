@@ -1,15 +1,19 @@
 # Celery Script Developer Guide
 
-The Farm Bot system has [many moving parts](https://software.farmbot.io/docs). Data must be exchanged between these systems in a way that is predictable and asynchronous. To accomplish this, we use a special [remote procedure call](https://en.wikipedia.org/wiki/Remote_procedure_call) and data exchange protocol called "Celery Script"
+The Farm Bot system has [many moving parts](https://software.farmbot.io/docs). Data must be exchanged between systems in a way that is predictable and asynchronous. To accomplish this, we use a special [remote procedure call](https://en.wikipedia.org/wiki/Remote_procedure_call) and data interchange format called "Celery Script"
 
 # Who is This For?
 
 This document is intended for advanced software development and debugging. Many software developers can avoid the low level details of Celery Script by using the [FarmBotJS library](https://github.com/FarmBot/farmbot-js). All of the low level details of Celery Script are abstracted away when using a wrapper library.
 
-Celery Script knowledge is required only if you prefer to not use the wrapper library, are developing new features for the FarmBot platform, or are trying to debug specific problems with the system.
+Celery Script knowledge is required only if you prefer to not use the wrapper library, are developing new features for the FarmBot platform, or are trying to debug specific problems with the system. Please see the [main docs](https://github.com/FarmBot/farmbot-js) for basic usage.
 
 # Disclaimer
- Celery Script nodes are added or modified often. The latest list of Celery Script nodes can be found [here](https://github.com/FarmBot/farmbot-js/blob/master/dist/corpus.d.ts). Please raise an issue if you see any out of date information in this document.
+ Celery Script nodes are added, modified and removed often. The latest list of Celery Script nodes can be found [here](https://github.com/FarmBot/farmbot-js/blob/master/dist/corpus.d.ts). Please [raise an issue](https://github.com/FarmBot/farmbot-js/issues/new?title=docs%20out%20of%20date) if you see any out of date information in this document.
+
+# What is it?
+
+As stated in the introduction, it is a special way to form JSON when talking to FarmBot and related systems.
 
 # Where is it Used?
 
@@ -21,14 +25,13 @@ Celery Script is used:
  * To build [3rd party "FarmWare"](https://farmbot-software.readme.io/v1.0/docs/farmware-dev) (plugins) that talk directly to FarmBot
  * Internal functionality such as changing device configuration on-the-fly and triggering firmware updates.
 
-
 # History of RPCs in FarmBot
 
 In the early days of FarmBot, we chose [JSON RPC](http://json-rpc.org/wiki/specification) as a means of sending commands between systems. It accomplished the job, but suffered from some issues:
 
  * JSON RPC 1.0 used positional arguments, which were easily placed in the wrong order and difficult to teach to new developers.
  * JSON RPC 2.0 was built with a server / client architecture in mind, which did not represent the relation between users, devices and APIs well.
- * FarmBot features a visual sequence builder, which had its own data format to represent custom built sequences. Having a seperate data format for stored sequences essentially created two RPC formats.
+ * FarmBot features a visual sequence builder, which had its own data format to represent custom built sequences. Having a separate data format for stored sequences essentially created two RPC formats.
  * Sequences were far more complex than traditional RPCs. Sequences built within FarmBot required recursion and other features that JSON RPC was not intended to address.
  * As the number of commands increased, it became increasingly difficult to spot spelling errors and out-of-date messages between systems.
 # Nodes
@@ -174,4 +177,3 @@ Creating this sequence in the web app...
 }
 ```
 
-# More Examples (work in progress)
