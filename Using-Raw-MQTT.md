@@ -25,7 +25,7 @@ Here is an example token:
   "token": {
     "unencoded": {
       ... EXTRA INFORMATION REMOVED FOR CLARITY ...
-      "mqtt": "mqtt.farmbot.io",
+      "mqtt": "brisk-bear.rmq.cloudamqp.com",
       "sub": "admin@admin.com",
       "bot": "device_36"
     },
