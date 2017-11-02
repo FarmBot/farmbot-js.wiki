@@ -22,7 +22,7 @@ Celery Script is used:
  * To build an [AST structure](https://en.wikipedia.org/wiki/Abstract_syntax_tree) for sequences in the [sequence editor](https://software.farmbot.io/v1.0/docs/sequences).
  * To send one-off [movement commands](https://software.farmbot.io/v1.0/docs/controls) to a device.
  * To send messages between users and devices over [MQTT](https://software.farmbot.io/v1.0/docs/mqtt-broker)
- * To build [3rd party "FarmWare"](https://farmbot-software.readme.io/v1.0/docs/farmware-dev) (plugins) that talk directly to FarmBot
+ * To build [3rd party "Farmware"](https://farmbot-software.readme.io/v1.0/docs/farmware-dev) (plugins) that talk directly to FarmBot
  * Internal functionality such as changing device configuration on-the-fly and triggering firmware updates.
 
 # History of RPCs in FarmBot
