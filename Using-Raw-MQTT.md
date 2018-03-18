@@ -38,7 +38,7 @@ In the token above, we can see the following:
 
 0. The user registration email is `admin@admin.com`. **This is your MQTT server username.**
 1. The API token is `eyJ0eX....NGE0`. **Use this as a password when loging into MQTT.**
-2. The MQTT host is `my.farmbot.io` **the port is always 1883.**
+2. The MQTT host is found in the `mqtt` property of your token. In this case, the MQTT server host is `brisk-bear.rmq.cloudamqp.com`. Your `mqtt` value may be different and host values *may change without notice*. Always grab this value from the token. Never hardcode the `mqtt` host directly into application code- it may change in the future.
 3. The device ID is `device_36` **you will need to know this later.**
 
 # Step 3: Subscribing to Topics
