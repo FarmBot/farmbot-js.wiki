@@ -26,7 +26,6 @@ Here is an example token:
     "unencoded": {
       ... EXTRA INFORMATION REMOVED FOR CLARITY ...
       "mqtt": "brisk-bear.rmq.cloudamqp.com",
-      "sub": "admin@admin.com",
       "bot": "device_36"
     },
     "encoded": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJlbGl6YWJldGhAaGFuZS5iaXoiLCJpYXQiOjE0OTc2MjM2MTksImp0aSI6IjU4MzE2Zjc3LWMyNDUtNGE0"
@@ -36,10 +35,9 @@ Here is an example token:
 
 In the token above, we can see the following:
 
-0. The user registration email is `admin@admin.com`. **This is your MQTT server username.**
-1. The API token is `eyJ0eX....NGE0`. **Use this as a password when loging into MQTT.**
-2. The MQTT host is found in the `mqtt` property of your token. In this case, the MQTT server host is `brisk-bear.rmq.cloudamqp.com`. Your `mqtt` value may be different and host values *may change without notice*. Always grab this value from the token. Never hardcode the `mqtt` host directly into application code- it may change in the future.
-3. The device ID is `device_36` **you will need to know this later.**
+1. The device ID is `device_36`. **This is your MQTT server username. You will also need to use this later.**
+0. The API token is `eyJ0eX....NGE0`. **Use this as a password when loging into MQTT.**
+0. The MQTT host is found in the `mqtt` property of your token. In this case, the MQTT server host is `brisk-bear.rmq.cloudamqp.com`. Your `mqtt` value may be different and host values *may change without notice*. Always grab this value from the token. Never hardcode the `mqtt` host directly into application code- it may change in the future.
 
 # Step 3: Subscribing to Topics
 
